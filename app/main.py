@@ -27,6 +27,7 @@ from urllib.parse import urlparse
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
+from pydantic import ValidationError
 
 from app import metrics
 from app.backends.base import Detection, DetectorBackend, build_backend, resolve_imgsz
@@ -423,7 +424,11 @@ async def predict(
 
         if file is not None:
             data = await _read_upload_capped(file)
-            options = PredictOptions(conf=conf, iou=iou, max_det=max_det)
+            try:
+                options = PredictOptions(conf=conf, iou=iou, max_det=max_det)
+            except ValidationError as exc:
+                problems = "; ".join(f"{e['loc'][0]}: {e['msg']}" for e in exc.errors())
+                raise HTTPException(status_code=422, detail=problems) from exc
         else:
             try:
                 body = PredictRequest(**(await _read_json_body_capped(request)))

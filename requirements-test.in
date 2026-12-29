@@ -1,0 +1,14 @@
+# What the CI test job installs: no torch, ultralytics or onnxruntime, because the
+# tests use a fake backend. After a change, regenerate the pinned list:
+#   uv pip compile requirements-test.in --python-version 3.13 --python-platform linux -o requirements-test.txt
+pytest
+pytest-asyncio
+httpx
+numpy
+pyyaml
+opencv-python-headless
+requests
+fastapi
+pydantic
+python-multipart
+prometheus-client

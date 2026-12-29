@@ -1,0 +1,16 @@
+# What the Docker image installs. After a change, regenerate the pinned list:
+#   uv pip compile requirements-serve.in --python-version 3.11 --python-platform linux --torch-backend cpu -o requirements-serve.txt
+torch
+torchvision
+ultralytics
+onnx
+onnxruntime
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-multipart
+prometheus-client
+numpy<2
+opencv-python-headless
+pyyaml
+requests

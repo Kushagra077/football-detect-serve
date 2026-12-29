@@ -1,6 +1,6 @@
 # The plain-pip install list (README Setup, and the benchmark workflow): what app/, scripts/,
 # bench/ and tests/ need (plus pillow/onnxslim for ultralytics export), deliberately unpinned.
-# The Dockerfile and tests.yml carry their own, smaller explicit pip lists. pyproject.toml (uv)
+# The Docker image and CI use their own pinned lists: requirements-serve.txt and requirements-test.txt. pyproject.toml (uv)
 # is the local-dev list: it adds data-fetch tooling (kaggle, pytubefix, yt-dlp) and experiment
 # tracking (wandb, weave) that no script here imports. The lists are meant to differ - don't
 # "reconcile" them into one.

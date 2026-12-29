@@ -28,24 +28,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # --- deps layer: caches independently of app code ---
-# torch/torchvision from the CPU index so we don't pull the CUDA build.
+# Pinned, so a rebuild gives the same image. torch comes from the CPU index so we
+# don't pull the CUDA build.
+COPY requirements-serve.txt .
 RUN pip install --no-cache-dir \
         --extra-index-url https://download.pytorch.org/whl/cpu \
-        "torch" \
-        "torchvision" \
-    && pip install --no-cache-dir \
-        "ultralytics" \
-        "onnx" \
-        "onnxruntime" \
-        "fastapi" \
-        "uvicorn[standard]" \
-        "pydantic>=2" \
-        "python-multipart" \
-        "prometheus-client" \
-        "numpy<2" \
-        "opencv-python-headless" \
-        "pyyaml" \
-        "requests"
+        -r requirements-serve.txt
 
 # --- app layer ---
 COPY app ./app

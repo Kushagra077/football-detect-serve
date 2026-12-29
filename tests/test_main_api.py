@@ -48,6 +48,17 @@ def test_healthz_503_when_no_backends_loaded(client):
         main_module.STATE["registry"] = original
 
 
+@pytest.mark.parametrize("field,value", [("conf", "5"), ("iou", "-1"), ("max_det", "0")])
+def test_predict_out_of_range_form_option_422(client, field, value):
+    resp = client.post(
+        "/predict",
+        files={"file": ("f.jpg", tiny_jpeg_bytes(), "image/jpeg")},
+        data={field: value},
+    )
+    assert resp.status_code == 422
+    assert field in resp.json()["detail"]
+
+
 def test_predict_unknown_backend_400(client):
     resp = client.post(
         "/predict",

@@ -387,8 +387,8 @@ app/backends/                  base (contract) + torch + onnx (fp32/fp16/int8)
 app/gradio_app.py              Detect tab of the HF Space - calls build_backend() directly, no FastAPI
 bench/locustfile.py            load test: concurrency x batching on/off
 Dockerfile, .dockerignore      the local serving image (four presets baked in)
-requirements.txt, pyproject.toml   plain-pip list vs local uv dev list (they differ on purpose; the Dockerfile and
-                               tests.yml carry their own minimal pip lists)
+requirements.txt, pyproject.toml   plain-pip list vs local uv dev list (they differ on purpose)
+requirements-serve.*, requirements-test.*   pinned installs for the Docker image and the CI tests
 models/                        the four preset ONNX files + sidecars, v3 .pt / int8, download_weights.py
 reports/                       nearly every number quoted in this README (the few hand-timed ones are marked)
 demo/                          the 20-second demo video
